@@ -18,11 +18,11 @@ def unsafe_login(request):
         username= request.POST.get("username")
         password= request.POST.get("password")
 
-        #--- FIX FLAW 5: Identification and Authentication Failures (A07:2021)
+        #--- FIX FLAW 5: Broken Authentication (A2:2017)
         #if login_attempts >= 3:
         #    return HttpResponse("Account blocked. Too many wrong login tries!", status= 403)
 
-        #--- FLAW 1: Injection (A03:2021)
+        #--- FLAW 1: Injection (A1:2017)
         #--- Permits authentication by e.g. ' OR 1=1 -- in either field.
         query = f"SELECT * FROM auth_user WHERE username='{username}' AND password='{password}'"
         
@@ -39,11 +39,11 @@ def unsafe_login(request):
             msg = "Login failed!"
             request.session["login_attempts"] = login_attempts + 1
 
-        #--- FLAW 5: Identification and Authentication Failures (A07:2021)
+        #--- FLAW 5: Broken Authentication (A2:2017)
         shown_username= username if username else "unknown"
         print(f"Login failed: Login Try Nr. {login_attempts} for User {shown_username}")
 
-        #--- FIX FLAW 1: Injection (A03:2021)
+        #--- FIX FLAW 1: Injection (A1:2017)
         #user= authenticate(request, username=username, password=password)
         #if user is not None:
         #    login(request, user)
@@ -77,21 +77,21 @@ def view_note(request, note_id):
     """
 
     
-    #--- FLAW 2: Broken Access Control (A01:2021)
+    #--- FLAW 2: Broken Access Control (A5:2017)
     access= True
     
-    #--- FIX FLAW 2: Broken Access Control (A01:2021)
+    #--- FIX FLAW 2: Broken Access Control (A5:2017)
     #access= (note.owner==request.user)
     #if not access:
     #    access_denied_html = f"<html><head><title>Access Denied</title>{style}</head><body><div class='container'><h1 style='color: #d9534f;'>Access Denied</h1><p class='content' style='text-align: center;'>You do not have permission to view this document.</p> <a href='/secret/' class='btn'>Back to List </a></div><div class='footer-info'>Owner: {note.owner.username} </div></body></html>"
     #    return HttpResponse(access_denied_html, status=403)
 
 
-    #--- FLAW 3: Stored Cross-Site Scripting (A03:2021) by using mark_safe
+    #--- FLAW 3: Cross-Site Scripting (A7:2017) by using mark_safe
     unsafe_html= f"<html><head><title>Document {note.id}</title>{style}</head><body><div class= 'container'> <h1>Document {note.id}</h1><p class='content'> {mark_safe(note.content)} </p><a href='/secret/' class='btn'> Back to List </a></div><div class= 'footer-info'>Owner: {note.owner.username}</div> </body> </html>"
     return HttpResponse(unsafe_html)
 
-    #--- FIX FLAW 3: Stored Cross-Site Scripting (A03:2021) by using escape
+    #--- FIX FLAW 3: Cross-Site Scripting (A7:2017) by using escape
     #secure_html= f"<html> <head> <title>Document {note.id}</title>{style}</head><body><div class='container'><h1>Document {note.id}</h1> <p class='content'>{escape(note.content)}</p> <a href='/secret/' class='btn'> Back to List </a></div><div class='footer-info'>Owner: {note.owner.username}</div> </body> </html>"
     #return HttpResponse(secure_html)
 

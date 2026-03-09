@@ -1,0 +1,79 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create a new note</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container{
+            background-color: white;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border-top: 5px solid black;
+        }
+        h2{color: #003399; margin-top: 0; margin-bottom: 25px;}
+        
+        textarea{
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius:3px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-family:Arial, Helvetica, sans-serif;
+            resize: vertical;
+        }
+        
+        button[type="submit"]{
+            background-color:#003399;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 3px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: background-color 0.4s ease;
+        }
+        
+        button[type="submit"]:hover { background-color: #002266; }
+        
+        .cancel-link {color: #666;text-decoration: none; font-size: 14px;}
+        .cancel-link:hover { text-decoration: underline;color: #333;}
+    
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h2>Create a new note</h2>
+
+        <form method= "POST">
+            {%csrf_token%}
+            <textarea name= "content" rows="5" placeholder="Write something..."></textarea>
+            <button type= "submit">save</button>
+        </form>
+
+        <a href="{% url 'secret' %}" class="cancel-link">cancel</a>
+    </div>
+</body>
+
+</html>

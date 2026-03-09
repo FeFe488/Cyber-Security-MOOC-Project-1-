@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Data Portal Login</title>
+    <style>
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content:center;
+            align-items:center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        
+        .container{
+            background-color: white;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border-top:5px solid black;
+        }
+
+        
+        h2{
+            color: #003399;
+            font-size: 24px;
+            font-weight:bold;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        
+        p{
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .error-msg {
+            color: rgb(255, 0, 0);
+            margin-bottom: 20px;}
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;}
+
+        label {
+            display: block;
+            color: #666;
+            margin-bottom: 5px;}
+
+        input[type="text"], input[type= "password"]{
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box; 
+        }
+
+        button[type="submit"]{
+            background-color: #003399;
+            color: white;
+            border:none;
+            padding: 12px 20px;
+            border-radius: 3px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.4s ease;
+            width: 100%;
+            margin-top:10px;
+        }
+        button[type="submit"]:hover {
+            background-color: #002266;
+        }
+    
+    </style>
+</head>
+<body>
+    <div class= "container">
+        <h2>Data Portal Login</h2>
+        
+        {% if msg %}
+            <p class="error-msg">{{ msg }}</p>
+        {%endif%}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id= "username" name= "username">
+            </div>
+            <div class= "form-group">
+                <label for= "password">Password:</label>
+                <input type= "text" id="password" name="password">
+            </div>
+            <button type= "submit">Login</button>
+        
+        </form>
+    </div>
+    
+</body>
+</html>
